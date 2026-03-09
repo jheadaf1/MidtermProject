@@ -1,0 +1,50 @@
+<h2>Products List</h2>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+
+  @for (product of products; track product.id) {
+  <tr>
+    <td>{{product.id}}</td>
+    <td>{{product.name}}</td>
+    <td>{{product.status}}</td>
+    <td>
+      <button (click)="viewProductDetails(product)">View</button>
+    </td>
+  </tr>
+  }
+
+</table>
+@if(showModal){
+<div class="modal-overlay" (click)="closeModal()">
+
+  <div class="modal-content" (click)="$event.stopPropagation()">
+
+    <button (click)="closeModal()">Close</button>
+
+    @if(selectedProduct){
+
+    <h3>Product Details</h3>
+
+    <p>ID: {{selectedProduct.id}}</p>
+    <p>Name: {{selectedProduct.name}}</p>
+    <p>Category: {{selectedProduct.category}}</p>
+    <p>Price: {{selectedProduct.price}}</p>
+    <p>Stock: {{selectedProduct.stock}}</p>
+    <p>Status: {{selectedProduct.status}}</p>
+    <p>Description: {{selectedProduct.description}}</p>
+    <p>Brand: {{selectedProduct.brand}}</p>
+    <p>Rating: {{selectedProduct.rating}}</p>
+    <p>Date Added: {{selectedProduct.dateAdded}}</p>
+
+    }
+
+  </div>
+
+</div>
+}
